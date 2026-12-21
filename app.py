@@ -1,3 +1,5 @@
+import json
+
 import csv
 import io
 from flask import make_response
@@ -34,8 +36,9 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from dotenv import load_dotenv
 
 import os
-import sqlite3
 import smtplib
+import psycopg
+from psycopg.rows import dict_row
 
 from email.message import EmailMessage
 
@@ -92,26 +95,17 @@ print("MAIL_PASSWORD loaded:", bool(MAIL_PASSWORD))
 # ==========================================
 # DATABASE
 # ==========================================
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-DATABASE = os.getenv("DATABASE_PATH", "lena_techs.db")
-
-database_directory = os.path.dirname(DATABASE)
-
-if database_directory:
-    os.makedirs(database_directory, exist_ok=True)
-
-def whatsapp_number(phone):
-
-    if not phone:
-        return ""
-    return phone.replace("+", "").replace(" ", "")
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL is not configured.")
 
 
 def get_db():
-
-    connection = sqlite3.connect(DATABASE)
-
-    connection.row_factory = sqlite3.Row
+    connection = psycopg.connect(
+        DATABASE_URL,
+        row_factory=dict_row
+    )
 
     return connection
 
@@ -139,7 +133,7 @@ def load_user(admin_id):
         """
         SELECT *
         FROM admins
-        WHERE id = ?
+        WHERE id = %s
         """,
         (admin_id,)
     ).fetchone()
@@ -167,7 +161,6 @@ def add_security_headers(response):
 
     return response
 
-
 def create_database():
 
     connection = get_db()
@@ -175,7 +168,7 @@ def create_database():
     connection.execute("""
         CREATE TABLE IF NOT EXISTS enquiries (
 
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id SERIAL PRIMARY KEY,
 
             name TEXT NOT NULL,
 
@@ -189,7 +182,15 @@ def create_database():
 
             status TEXT DEFAULT 'New',
 
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            follow_up_date TEXT,
+
+            follow_up_note TEXT,
+
+            phone TEXT,
+
+            priority TEXT DEFAULT 'Medium'
 
         )
     """)
@@ -197,7 +198,7 @@ def create_database():
     connection.execute("""
         CREATE TABLE IF NOT EXISTS admins (
 
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id SERIAL PRIMARY KEY,
 
             username TEXT UNIQUE NOT NULL,
 
@@ -205,54 +206,26 @@ def create_database():
 
         )
     """)
+
     connection.execute("""
         CREATE TABLE IF NOT EXISTS enquiry_notes (
 
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id SERIAL PRIMARY KEY,
+
             enquiry_id INTEGER NOT NULL,
+
             note TEXT NOT NULL,
+
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
             FOREIGN KEY (enquiry_id) REFERENCES enquiries(id)
+
         )
     """)
 
- # Add follow-up fields if they do not already exist
-
-    try:
-        connection.execute("""
-            ALTER TABLE enquiries
-            ADD COLUMN follow_up_date TEXT
-        """)
-    except sqlite3.OperationalError:
-        pass
-
-    try:
-        connection.execute("""
-            ALTER TABLE enquiries
-            ADD COLUMN follow_up_note TEXT
-        """)
-    except sqlite3.OperationalError:
-        pass
-
-    try:
-        connection.execute("""
-            ALTER TABLE enquiries
-            ADD COLUMN phone TEXT
-        """)
-    except sqlite3.OperationalError:
-        pass
-
-    try:
-       connection.execute("""
-           ALTER TABLE enquiries
-           ADD COLUMN priority TEXT DEFAULT 'Medium'
-        """)
-    except sqlite3.OperationalError:
-        pass
-
     connection.commit()
-
     connection.close()
+
 
 # Initialize database when the application starts,
 # including when running through Gunicorn on Render.
@@ -459,7 +432,7 @@ def contact():
         INSERT INTO enquiries
         (name, email, phone, company, service, message)
 
-        VALUES (?, ?, ?, ?, ?, ?)
+        VALUES (%s, %s, %s, %s, %s, %s)
         """,
 
         (
@@ -542,7 +515,7 @@ def admin_login():
             """
             SELECT *
             FROM admins
-            WHERE username = ?
+            WHERE username = %s
             """,
             (username,)
         ).fetchone()
@@ -600,11 +573,11 @@ def admin_dashboard():
 
         query += """
             AND (
-                name LIKE ?
-                OR email LIKE ?
-                OR company LIKE ?
-                OR service LIKE ?
-                OR message LIKE ?
+                name ILIKE %s
+                OR email ILIKE %s
+                OR company ILIKE %s
+                OR service ILIKE %s
+                OR message ILIKE %s
             )
         """
 
@@ -622,7 +595,7 @@ def admin_dashboard():
     if status_filter:
 
         query += """
-            AND status = ?
+            AND status = %s
         """
 
         parameters.append(status_filter)
@@ -645,53 +618,53 @@ def admin_dashboard():
        ORDER BY follow_up_date ASC
        """
     ).fetchall()
-
+ 
     total_enquiries = connection.execute(
         """
-        SELECT COUNT(*)
+        SELECT COUNT(*) AS count
         FROM enquiries
         """
-    ).fetchone()[0]
+    ).fetchone()["count"]
 
     new_enquiries = connection.execute(
-        """
-        SELECT COUNT(*)
-        FROM enquiries
-        WHERE status = 'New'
-        """
-    ).fetchone()[0]
+       """
+       SELECT COUNT(*) AS count
+       FROM enquiries
+       WHERE status = 'New'
+       """
+    ).fetchone()["count"]
 
     contacted_enquiries = connection.execute(
         """
-        SELECT COUNT(*)
+        SELECT COUNT(*) AS count
         FROM enquiries
         WHERE status = 'Contacted'
         """
-    ).fetchone()[0]
+    ).fetchone()["count"]
 
     quoted_enquiries = connection.execute(
         """
-        SELECT COUNT(*)
+        SELECT COUNT(*) AS count
         FROM enquiries
         WHERE status = 'Quoted'
         """
-    ).fetchone()[0]
+    ).fetchone()["count"]
 
     in_progress_enquiries = connection.execute(
         """
-        SELECT COUNT(*)
+        SELECT COUNT(*) AS count
         FROM enquiries
         WHERE status = 'In Progress'
-       """
-    ).fetchone()[0]
+        """
+    ).fetchone()["count"]
 
-    completed_enquiries = connection.execute(
-       """
-       SELECT COUNT(*)
-       FROM enquiries
-       WHERE status = 'Completed'
-       """
-    ).fetchone()[0]
+    completed_enquiries = connection.execute( 
+        """
+        SELECT COUNT(*) AS count
+        FROM enquiries
+        WHERE status = 'Completed'
+        """
+    ).fetchone()["count"]
 
     if total_enquiries > 0:
         new_percentage = (new_enquiries * 100) / total_enquiries
@@ -811,28 +784,34 @@ def export_enquiries():
 @login_required
 def backup_database():
 
-    if not os.path.exists(DATABASE):
-        flash(
-            "Database file could not be found.",
-            "error"
-        )
-        return redirect(
-            url_for("admin_dashboard")
-        )
+    connection = get_db()
 
-    with open(DATABASE, "rb") as database_file:
-        database_data = database_file.read()
+    try:
+        backup_data = {
+            "enquiries": connection.execute(
+                "SELECT * FROM enquiries ORDER BY id"
+            ).fetchall(),
+
+            "admins": connection.execute(
+                "SELECT * FROM admins ORDER BY id"
+            ).fetchall(),
+
+            "enquiry_notes": connection.execute(
+                "SELECT * FROM enquiry_notes ORDER BY id"
+            ).fetchall()
+        }
+
+    finally:
+        connection.close()
 
     response = make_response(
-        database_data
+        json.dumps(backup_data, indent=4, default=str)
     )
 
-    response.headers["Content-Type"] = (
-        "application/octet-stream"
-    )
+    response.headers["Content-Type"] = "application/json"
 
     response.headers["Content-Disposition"] = (
-        "attachment; filename=lena_techs_backup.db"
+        "attachment; filename=lena_techs_backup.json"
     )
 
     return response
@@ -861,8 +840,8 @@ def update_enquiry_status(enquiry_id):
     connection.execute(
         """
         UPDATE enquiries
-        SET status = ?
-        WHERE id = ?
+        SET status = %s
+        WHERE id = %s
         """,
         (status, enquiry_id)
     )
@@ -913,7 +892,7 @@ def update_enquiry_priority(enquiry_id):
         """
         SELECT id
         FROM enquiries
-        WHERE id = ?
+        WHERE id = %s
         """,
         (enquiry_id,)
     ).fetchone()
@@ -933,8 +912,8 @@ def update_enquiry_priority(enquiry_id):
     connection.execute(
         """
         UPDATE enquiries
-        SET priority = ?
-        WHERE id = ?
+        SET priority = %s
+        WHERE id = %s
         """,
         (
             priority,
@@ -963,38 +942,34 @@ def enquiry_details(enquiry_id):
 
     connection = get_db()
 
-    enquiry = connection.execute(
-        """
-        SELECT *
-        FROM enquiries
-        WHERE id = ?
-        """,
-        (enquiry_id,)
-    ).fetchone()
+    try:
+        enquiry = connection.execute(
+            """
+            SELECT *
+            FROM enquiries
+            WHERE id = %s
+            """,
+            (enquiry_id,)
+        ).fetchone()
 
-    if not enquiry:
+        if not enquiry:
+            flash("Enquiry not found.", "admin_error")
+            return redirect(url_for("admin_dashboard"))
+
+        notes = connection.execute(
+            """
+            SELECT *
+            FROM enquiry_notes
+            WHERE enquiry_id = %s
+            ORDER BY created_at DESC
+            """,
+            (enquiry_id,)
+        ).fetchall()
+
+    finally:
         connection.close()
 
-        flash(
-            "Enquiry not found.",
-            "admin_error"
-        )
-
-        return redirect(
-            url_for("admin_dashboard")
-        )
-
-    notes = connection.execute(
-        """
-        SELECT *
-        FROM enquiry_notes
-        WHERE enquiry_id = ?
-        ORDER BY created_at DESC
-        """,
-        (enquiry_id,)
-    ).fetchall()
-
-    connection.close()
+    whatsapp_number = "254796456070"
 
     return render_template(
         "enquiry_details.html",
@@ -1003,6 +978,8 @@ def enquiry_details(enquiry_id):
         current_date=date.today().isoformat(),
         whatsapp_number=whatsapp_number
     )
+
+
 @app.route(
     "/admin/enquiry/<int:enquiry_id>/notes",
     methods=["POST"]
@@ -1031,7 +1008,7 @@ def add_enquiry_note(enquiry_id):
         """
         SELECT id
         FROM enquiries
-        WHERE id = ?
+        WHERE id = %s
         """,
         (enquiry_id,)
     ).fetchone()
@@ -1052,7 +1029,7 @@ def add_enquiry_note(enquiry_id):
         """
         INSERT INTO enquiry_notes
         (enquiry_id, note)
-        VALUES (?, ?)
+        VALUES (%s, %s)
         """,
         (enquiry_id, note)
     )
@@ -1107,7 +1084,7 @@ def set_follow_up(enquiry_id):
         """
         SELECT id
         FROM enquiries
-        WHERE id = ?
+        WHERE id = %s
         """,
         (enquiry_id,)
     ).fetchone()
@@ -1127,9 +1104,9 @@ def set_follow_up(enquiry_id):
     connection.execute(
         """
         UPDATE enquiries
-        SET follow_up_date = ?,
-            follow_up_note = ?
-        WHERE id = ?
+        SET follow_up_date = %s,
+            follow_up_note = %s
+        WHERE id = %s
         """,
         (
             follow_up_date,
@@ -1183,7 +1160,7 @@ def reply_to_client(enquiry_id):
         """
         SELECT *
         FROM enquiries
-        WHERE id = ?
+        WHERE id = %s
         """,
         (enquiry_id,)
     ).fetchone()
@@ -1285,7 +1262,7 @@ def delete_enquiry(enquiry_id):
         """
         SELECT *
         FROM enquiries
-        WHERE id = ?
+        WHERE id = %s
         """,
         (enquiry_id,)
     ).fetchone()
@@ -1305,7 +1282,7 @@ def delete_enquiry(enquiry_id):
     connection.execute(
         """
         DELETE FROM enquiries
-        WHERE id = ?
+        WHERE id = %s
         """,
         (enquiry_id,)
     )

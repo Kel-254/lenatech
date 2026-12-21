@@ -1,1579 +1,1370 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
+<head>  
+    <!-- SEO META TAGS -->
+    <meta name="description" content="Kellen Wanjiru is a software developer based in Kenya, building practical web applications, Android solutions, database systems and intelligent digital products.">
+    <meta name="author" content="Kellen Wanjiru">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1b0e08">
+
+    <!-- CANONICAL URL -->
+    <link rel="canonical" href="https://lenatech.onrender.com/">
+
+    <!-- OPEN GRAPH: FACEBOOK, WHATSAPP AND LINKEDIN -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kellen Wanjiru | Software Developer - Lena Techs">
+    <meta property="og:description" content="Building practical digital solutions through web development, Android applications, databases and intelligent technologies.">
+    <meta property="og:url" content="https://lenatech.onrender.com/">
+    <meta property="og:site_name" content="Lena Techs">
+
+    <!-- TWITTER / X SHARING -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Kellen Wanjiru | Software Developer">
+    <meta name="twitter:description" content="Explore my software development projects, technical skills and digital solutions.">
+
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <title>Kellen Wanjiru | Software Developer | Lena Techs</title>
 
-    <title>Lena Techs | Software Development & Digital Solutions</title>
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
 
-    <meta
-        name="description"
-        content="Lena Techs builds custom software, web applications, mobile apps, AI solutions and digital platforms for modern businesses."
-    >
-
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}"
-    >
+    <!-- STRUCTURED DATA: DEVELOPER PROFILE -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Kellen Wanjiru",
+        "jobTitle": "Software Developer",
+        "url": "https://lenatech.onrender.com/",
+        "email": "mailto:lenatechsolution@gmail.com",
+        "sameAs": [
+           "https://github.com/Kel-254"
+        ],
+        "knowsAbout": [
+          "Software Development",
+          "Web Development",
+          "Android Development",
+          "Python",
+          "Java",
+          "Flask",
+          "Database Management",
+          "Artificial Intelligence"
+        ],
+        "worksFor": {
+        "@type": "Organization",
+        "name": "Lena Techs",
+        "url": "https://lenatech.onrender.com/"
+        }
+    }
+    </script>
+  
 </head>
 
 <body>
-  {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-        <div class="flash-container">
-            {% for category, message in messages %}
-                {% if category in ["success", "error"] %}
-                <div class="flash-message {{ category }}">
-                    {{ message }}
-                </div>
-                {% endif %}
-            {% endfor %}
-        </div>
-    {% endif %}
-{% endwith %}
-    
-<!-- ======================================
-     NAVIGATION
-======================================= -->
-
-<header class="navbar">
-
-    <a href="#home" class="logo">
-
-        <span class="logo-box">
-            LT
-        </span>
-
-        <span>
-            LENA TECHS
-        </span>
-
+    <a href="#mainContent" class="skip-link">
+        Skip to main content
     </a>
 
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    {% if category in ["success", "error"] %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
 
-    <nav>
 
-        <a href="#home">
-            Home
+    <!-- NAVIGATION -->
+    <header class="navbar portfolio-navbar">
+
+        <a href="#home" class="logo">
+            <span class="logo-box">LT</span>
+            <span>LENA TECHS</span>
         </a>
 
-        <a href="#services">
-            Services
+        <button class="portfolio-menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="portfolioNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav id="portfolioNav" class="portfolio-nav-links" aria-label="Main navigation">
+
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#approach">Approach</a>
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+        <a href="#contact" class="nav-btn">
+            Let's Connect
         </a>
 
-        <a href="#solutions">
-            Solutions
-        </a>
-
-        <a href="#about">
-            About
-        </a>
-
-        <a href="#projects">
-            Projects
-        </a>
-
-        <a href="#contact">
-            Contact
-        </a>
-
-    </nav>
+    </header>
 
 
-    <a
-        href="#contact"
-        class="nav-btn"
-    >
-        Start A Project
-    </a>
+<!-- HERO SECTION -->
+<main id="mainContent" tabindex="-1">
+<section class="portfolio-hero" id="home">
 
-</header>
+    <div class="portfolio-hero-background"></div>
 
+    <div class="portfolio-hero-content">
 
+        <div class="portfolio-hero-text">
 
-<!-- ======================================
-     HERO
-======================================= -->
-
-<section
-    class="hero"
-    id="home"
->
-
-
-    <!-- Background effects -->
-
-    <div class="hero-grid"></div>
-
-    <div class="glow glow-one"></div>
-
-    <div class="glow glow-two"></div>
-
-
-
-    <div class="hero-content">
-
-
-        <!-- LEFT SIDE -->
-
-        <div class="hero-text">
-
-
-            <p class="eyebrow">
-
-                SOFTWARE DEVELOPMENT
-                <span>•</span>
-                DIGITAL SOLUTIONS
-
+            <p class="portfolio-eyebrow">
+                <span class="eyebrow-line"></span>
+                SOFTWARE DEVELOPER
+                <span class="eyebrow-dot">•</span>
+                PROBLEM SOLVER
             </p>
-
 
             <h1>
+                Hello, I'm
 
-                We Build
-
-                <span>
-                    Software
+                <span class="hero-name">
+                    Kellen Wanjiru.
                 </span>
 
-                That Moves
-
-                <strong>
-                    Businesses Forward.
-                </strong>
-
+                I Build
+                <span class="hero-highlight">
+                    Technology That Matters.
+                </span>
             </h1>
 
-
-            <p class="hero-description">
-
-                Lena Techs builds modern software,
-                web applications, mobile apps and
-                intelligent digital solutions designed
-                around the way your business works.
-
+            <p class="portfolio-hero-description">
+                I develop practical digital solutions that
+                solve real-world problems. With experience
+                across web development, Android applications,
+                databases and intelligent technologies, I turn
+                ideas into functional, user-focused software.
             </p>
 
+            <div class="portfolio-hero-buttons">
 
-            <div class="hero-buttons">
-
-
-                <a
-                    href="#contact"
-                    class="primary-btn"
-                >
-
-                    Start A Project
-
+                <a href="#projects"
+                   class="primary-btn">
+                    Explore My Work
                 </a>
 
-
-                <a
-                    href="#services"
-                    class="secondary-btn"
-                >
-
-                    Explore Solutions
-
+                <a href="#contact"
+                   class="secondary-btn">
+                    Let's Connect
                 </a>
 
-
             </div>
 
-
-            <div class="hero-stats">
+            <div class="portfolio-hero-meta">
 
                 <div>
-
-                    <strong>
-                        01
-                    </strong>
-
-                    <span>
-                        Custom Solutions
-                    </span>
-
+                    <span class="meta-indicator"></span>
+                    <span>Based in Kenya</span>
                 </div>
 
-
                 <div>
-
-                    <strong>
-                        02
-                    </strong>
-
-                    <span>
-                        Modern Technology
-                    </span>
-
-                </div>
-
-
-                <div>
-
-                    <strong>
-                        03
-                    </strong>
-
-                    <span>
-                        Business Focused
-                    </span>
-
+                    <span>Open to professional opportunities</span>
                 </div>
 
             </div>
-
 
         </div>
 
 
+        <!-- 3D DEVELOPER VISUAL -->
+        <div class="portfolio-hero-visual">
 
-        <!-- ==================================
-             3D SOFTWARE DISPLAY
-        =================================== -->
+            <div class="portfolio-orbit orbit-one"></div>
+            <div class="portfolio-orbit orbit-two"></div>
 
-        <div class="hero-3d">
+            <div class="portfolio-code-card">
 
+                <div class="code-card-header">
 
-            <!-- Floating LT -->
-
-            <div class="floating-coin">
-
-                LT
-
-            </div>
-
-
-
-            <!-- Code floating card -->
-
-            <div class="floating-code">
-
-                <span>
-                    &lt;/&gt;
-                </span>
-
-                <small>
-                    DEVELOPMENT
-                </small>
-
-            </div>
-
-
-
-            <!-- Main computer -->
-
-            <div class="software-card">
-
-
-                <!-- browser -->
-
-                <div class="browser-bar">
-
-
-                    <div class="browser-dots">
-
+                    <div class="code-window-dots">
                         <span></span>
-
                         <span></span>
-
                         <span></span>
-
                     </div>
 
-
-                    <div class="browser-address">
-
-                        lenatechs.dev
-
-                    </div>
-
+                    <span>developer.py</span>
 
                 </div>
 
-
-
-                <!-- software screen -->
-
-                <div class="software-screen">
-
-
-                    <!-- sidebar -->
-
-                    <aside class="code-sidebar">
-
-                        <div class="sidebar-logo">
-
-                            LT
-
-                        </div>
-
-
-                        <span class="active">
-                            Dashboard
-                        </span>
-
-                        <span>
-                            Projects
-                        </span>
-
-                        <span>
-                            Analytics
-                        </span>
-
-                        <span>
-                            Settings
-                        </span>
-
-                    </aside>
-
-
-
-                    <!-- dashboard -->
-
-                    <div class="dashboard">
-
-
-                        <div class="dashboard-header">
-
-                            <div>
-
-                                <small>
-                                    LENA TECHS
-                                </small>
-
-                                <h3>
-                                    Software Dashboard
-                                </h3>
-
-                            </div>
-
-
-                            <div class="status">
-
-                                ● Online
-
-                            </div>
-
-                        </div>
-
-
-
-                        <div class="dashboard-cards">
-
-
-                            <div>
-
-                                <small>
-                                    PROJECTS
-                                </small>
-
-                                <strong>
-                                    24
-                                </strong>
-
-                            </div>
-
-
-                            <div>
-
-                                <small>
-                                    APPLICATIONS
-                                </small>
-
-                                <strong>
-                                    18
-                                </strong>
-
-                            </div>
-
-
-                            <div>
-
-                                <small>
-                                    SYSTEMS
-                                </small>
-
-                                <strong>
-                                    12
-                                </strong>
-
-                            </div>
-
-                        </div>
-
-
-
-                        <!-- code -->
-
-                        <div class="code-window">
-
-
-                            <div class="code-title">
-
-                                <span>
-                                    software.py
-                                </span>
-
-                            </div>
-
-
-                            <div class="code-lines">
-
-                                <p>
-                                    <span>01</span>
-                                    <b>def</b>
-                                    build_solution():
-                                </p>
-
-                                <p>
-                                    <span>02</span>
-                                    &nbsp;&nbsp;client =
-                                    business.requirements()
-                                </p>
-
-                                <p>
-                                    <span>03</span>
-                                    &nbsp;&nbsp;solution =
-                                    LenaTechs.build(client)
-                                </p>
-
-                                <p>
-                                    <span>04</span>
-                                    &nbsp;&nbsp;return solution
-                                </p>
-
-                                <p class="success">
-                                    <span>05</span>
-                                    ✓ deployment successful
-                                </p>
-
-                            </div>
-
-
-                        </div>
-
-
-                    </div>
-
+                <div class="portfolio-code-content">
+
+                    <p>
+                        <span class="code-line">01</span>
+                        <span class="code-purple">class</span>
+                        Developer:
+                    </p>
+
+                    <p>
+                        <span class="code-line">02</span>
+                        &nbsp;&nbsp;name =
+                        <span class="code-gold">"Kellen"</span>
+                    </p>
+
+                    <p>
+                        <span class="code-line">03</span>
+                        &nbsp;&nbsp;passion =
+                        <span class="code-gold">"Technology"</span>
+                    </p>
+
+                    <p>
+                        <span class="code-line">04</span>
+                        &nbsp;&nbsp;skills = [
+                    </p>
+
+                    <p>
+                        <span class="code-line">05</span>
+                        &nbsp;&nbsp;&nbsp;&nbsp;"Python",
+                        "Java",
+                    </p>
+
+                    <p>
+                        <span class="code-line">06</span>
+                        &nbsp;&nbsp;&nbsp;&nbsp;"Flask",
+                        "Android"
+                    </p>
+
+                    <p>
+                        <span class="code-line">07</span>
+                        &nbsp;&nbsp;]
+                    </p>
+
+                    <p>
+                        <span class="code-line">08</span>
+                        &nbsp;&nbsp;build_future()
+                    </p>
+
+                </div>
+
+                <div class="code-card-footer">
+                    <span class="code-status-dot"></span>
+                    Creating something meaningful
                 </div>
 
             </div>
 
 
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ======================================
-     SERVICES
-======================================= -->
-
-<section
-    class="services"
-    id="services"
->
-
-
-    <div class="section-heading">
-
-        <p class="eyebrow dark">
-            WHAT WE BUILD
-        </p>
-
-
-        <h2>
-
-            Technology Built Around
-
-            <span>
-                Your Business.
-            </span>
-
-        </h2>
-
-
-        <p>
-
-            We combine software engineering,
-            modern design and business thinking
-            to create digital products that solve
-            real problems.
-
-        </p>
-
-    </div>
-
-
-
-    <div class="service-grid">
-
-
-        <div class="service-card">
-
-            <div class="service-number">
-                01
-            </div>
-
-            <h3>
-                Custom Software
-            </h3>
-
-            <p>
-
-                Business management systems,
-                enterprise applications and
-                custom software built around
-                your workflow.
-
-            </p>
-
-            <a href="#contact">
-                Build With Us →
-            </a>
-
-        </div>
-
-
-
-        <div class="service-card">
-
-            <div class="service-number">
-                02
-            </div>
-
-            <h3>
-                Web Applications
-            </h3>
-
-            <p>
-
-                Powerful web applications,
-                dashboards, portals and platforms
-                accessible from any device.
-
-            </p>
-
-            <a href="#contact">
-                Build With Us →
-            </a>
-
-        </div>
-
-
-
-        <div class="service-card">
-
-            <div class="service-number">
-                03
-            </div>
-
-            <h3>
-                Mobile Applications
-            </h3>
-
-            <p>
-
-                Modern Android and mobile
-                applications designed to connect
-                businesses with their customers.
-
-            </p>
-
-            <a href="#contact">
-                Build With Us →
-            </a>
-
-        </div>
-
-
-
-        <div class="service-card">
-
-            <div class="service-number">
-                04
-            </div>
-
-            <h3>
-                AI & Automation
-            </h3>
-
-            <p>
-
-                Intelligent software solutions
-                that automate processes and help
-                businesses work smarter.
-
-            </p>
-
-            <a href="#contact">
-                Build With Us →
-            </a>
-
-        </div>
-
-
-
-        <div class="service-card">
-
-            <div class="service-number">
-                05
-            </div>
-
-            <h3>
-                Websites & E-Commerce
-            </h3>
-
-            <p>
-
-                Professional business websites,
-                online stores and digital platforms
-                built to convert visitors into
-                customers.
-
-            </p>
-
-            <a href="#contact">
-                Build With Us →
-            </a>
-
-        </div>
-
-
-
-        <div class="service-card">
-
-            <div class="service-number">
-                06
-            </div>
-
-            <h3>
-                APIs & Databases
-            </h3>
-
-            <p>
-
-                Secure databases, APIs and system
-                integrations that keep your digital
-                products connected.
-
-            </p>
-
-            <a href="#contact">
-                Build With Us →
-            </a>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-<!-- ================================
-     PRICING SECTION
-================================ -->
-
-<section class="pricing" id="pricing">
-
-    <div class="section-heading">
-
-        <p class="eyebrow dark">
-            PRICING & QUOTATIONS
-        </p>
-
-        <h2>
-            Choose What You
-            <span>Need To Build.</span>
-        </h2>
-
-        <p>
-            Whether you need a professional website,
-            an online store or a complete software
-            system, we create solutions around your
-            requirements and budget.
-        </p>
-
-    </div>
-
-
-    <div class="pricing-grid">
-
-        <!-- WEBSITE -->
-
-        <div class="price-card">
-
-            <div class="price-top">
-
-                <span class="price-label">
-                    STARTER
-                </span>
-
-                <h3>
-                    Business Website
-                </h3>
-
-                <p>
-                    A professional online presence
-                    for businesses, organizations
-                    and personal brands.
-                </p>
-
-            </div>
-
-
-            <div class="price">
-
-                <small>FROM</small>
-
-                <strong>
-                    KSh 18,000
-                </strong>
-
-            </div>
-
-
-            <ul>
-
-                <li>✓ Professional website design</li>
-
-                <li>✓ Mobile responsive design</li>
-
-                <li>✓ Business information pages</li>
-
-                <li>✓ Contact / inquiry section</li>
-
-                <li>✓ Social media integration</li>
-
-                <li>✓ Basic SEO structure</li>
-
-            </ul>
-
-
-            <a
-                href="#contact"
-                class="price-btn"
-            >
-                Get Started
-            </a>
-
-        </div>
-
-
-        <!-- E-COMMERCE -->
-
-        <div class="price-card featured">
-
-            <div class="popular">
-                POPULAR
-            </div>
-
-
-            <div class="price-top">
-
-                <span class="price-label">
-                    BUSINESS
-                </span>
-
-                <h3>
-                    E-Commerce Website
-                </h3>
-
-                <p>
-                    Sell products online with a
-                    professional digital storefront
-                    built for your business.
-                </p>
-
-            </div>
-
-
-            <div class="price">
-
-                <small>
-                    QUOTATION
-                </small>
-
-                <strong>
-                    Custom
-                </strong>
-
-            </div>
-
-
-            <ul>
-
-                <li>✓ Everything in Business Website</li>
-
-                <li>✓ Product catalogue</li>
-
-                <li>✓ Shopping cart</li>
-
-                <li>✓ Order management</li>
-
-                <li>✓ Payment integration</li>
-
-                <li>✓ Customer management</li>
-
-            </ul>
-
-
-            <a
-                href="#contact"
-                class="price-btn featured-btn"
-            >
-                Request A Quote
-            </a>
-
-        </div>
-
-
-        <!-- SOFTWARE -->
-
-        <div class="price-card">
-
-            <div class="price-top">
-
-                <span class="price-label">
-                    ADVANCED
-                </span>
-
-                <h3>
-                    Custom Software
-                </h3>
-
-                <p>
-                    Powerful software systems designed
-                    specifically around your business
-                    processes and requirements.
-                </p>
-
-            </div>
-
-
-            <div class="price">
-
-                <small>
-                    QUOTATION
-                </small>
-
-                <strong>
-                    Custom
-                </strong>
-
-            </div>
-
-
-            <ul>
-
-                <li>✓ Business management systems</li>
-
-                <li>✓ Web applications</li>
-
-                <li>✓ Mobile applications</li>
-
-                <li>✓ Database development</li>
-
-                <li>✓ API integrations</li>
-
-                <li>✓ AI & automation solutions</li>
-
-            </ul>
-
-
-            <a
-                href="#contact"
-                class="price-btn"
-            >
-                Request A Quote
-            </a>
-
-        </div>
-
-    </div>
-
-
-    <div class="quotation-note">
-
-        <div class="quote-icon">
-            ?
-        </div>
-
-        <div>
-
-            <h3>
-                Need Something Different?
-            </h3>
-
-            <p>
-                Every project is different. Tell us what
-                you want to build and we'll prepare a
-                quotation based on your requirements,
-                features and project complexity.
-            </p>
-
-        </div>
-
-        <a href="#contact">
-            Request A Quotation →
-        </a>
-
-    </div>
-
-</section>
-
-
-<!-- ======================================
-     SOLUTIONS
-======================================= -->
-
-<section
-    class="solutions"
-    id="solutions"
->
-
-
-    <div class="solutions-container">
-
-
-        <div class="solutions-text">
-
-            <p class="eyebrow">
-                OUR APPROACH
-            </p>
-
-
-            <h2>
-
-                From Idea
-
-                <span>
-                    To Software.
-                </span>
-
-            </h2>
-
-
-            <p>
-
-                Every great digital product starts
-                with an idea. We help turn that idea
-                into a working, scalable and
-                professional software solution.
-
-            </p>
-
-
-            <div class="process">
-
-
-                <div>
-
-                    <strong>
-                        01
-                    </strong>
-
-                    <div>
-
-                        <h4>
-                            Discover
-                        </h4>
-
-                        <p>
-                            Understand your business,
-                            goals and requirements.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div>
-
-                    <strong>
-                        02
-                    </strong>
-
-                    <div>
-
-                        <h4>
-                            Design
-                        </h4>
-
-                        <p>
-                            Create the structure,
-                            interface and experience.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div>
-
-                    <strong>
-                        03
-                    </strong>
-
-                    <div>
-
-                        <h4>
-                            Develop
-                        </h4>
-
-                        <p>
-                            Build and test your
-                            software solution.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div>
-
-                    <strong>
-                        04
-                    </strong>
-
-                    <div>
-
-                        <h4>
-                            Launch
-                        </h4>
-
-                        <p>
-                            Deploy your product
-                            and support its growth.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-
-
-        <div class="solutions-visual">
-
-
-            <div class="solution-orb">
-
-                <span>
-                    CODE
-                </span>
-
-                <strong>
-                    CREATE
-                </strong>
-
-                <span>
-                    DEPLOY
-                </span>
-
-            </div>
-
-
-            <div class="tech-tag tag-one">
+            <div class="floating-tech tech-python">
                 PYTHON
             </div>
 
-            <div class="tech-tag tag-two">
+            <div class="floating-tech tech-java">
                 JAVA
             </div>
 
-            <div class="tech-tag tag-three">
-                REACT
-            </div>
-
-            <div class="tech-tag tag-four">
+            <div class="floating-tech tech-ai">
                 AI
             </div>
 
+            <div class="floating-tech tech-web">
+                WEB
+            </div>
+
+            <div class="portfolio-3d-logo">
+                LT
+            </div>
 
         </div>
 
     </div>
 
+    <div class="portfolio-scroll-indicator">
+        <span></span>
+        SCROLL TO EXPLORE
+    </div>
+
 </section>
+   
+<!-- ABOUT ME -->
+<section class="portfolio-about" id="about">
 
+    <div class="portfolio-about-visual">
 
+        <div class="about-visual-frame">
 
-<!-- ======================================
-     ABOUT
-======================================= -->
+            <div class="about-visual-inner">
 
-<section
-    class="about"
-    id="about"
->
+                <span class="about-monogram">KW</span>
 
-
-    <div class="about-container">
-
-
-        <div class="about-logo">
-
-            <div class="about-logo-inner">
-
-                LT
-
-            </div>
-
-        </div>
-
-
-
-        <div>
-
-            <p class="eyebrow">
-                ABOUT LENA TECHS
-            </p>
-
-
-            <h2>
-
-                We Don't Just Write Code.
-
-                <span>
-                    We Solve Problems.
+                <span class="about-visual-caption">
+                    THINK. BUILD. INNOVATE.
                 </span>
 
-            </h2>
+                <div class="about-visual-decoration"></div>
 
-
-            <p>
-
-                Lena Techs is a software development
-                company focused on building practical,
-                modern and scalable technology
-                solutions for businesses.
-
-            </p>
-
-
-            <p>
-
-                We believe technology should make
-                businesses simpler, faster and more
-                connected.
-
-            </p>
-
-
-            <a
-                href="#contact"
-                class="primary-btn"
-            >
-
-                Work With Us
-
-            </a>
+            </div>
 
         </div>
 
+        <div class="about-floating-card">
+            <span class="about-card-icon">✦</span>
+            <div>
+                <strong>Problem Solver</strong>
+                <small>Driven by practical solutions</small>
+            </div>
+        </div>
 
     </div>
 
-</section>
 
+    <div class="portfolio-about-content">
 
-
-<!-- ======================================
-     PROJECTS
-======================================= -->
-
-<section
-    class="projects"
-    id="projects"
->
-
-
-    <div class="section-heading">
-
-        <p class="eyebrow dark">
-            WHAT WE CAN BUILD
+        <p class="portfolio-eyebrow dark">
+            02 / ABOUT ME
         </p>
 
-
         <h2>
-
-            Digital Products
-
-            <span>
-                With Purpose.
-            </span>
-
+            Beyond writing code,
+            <span>I build solutions.</span>
         </h2>
-
-    </div>
-
-
-
-    <div class="project-grid">
-
-
-        <div class="project-card">
-
-            <span>
-                BUSINESS
-            </span>
-
-            <h3>
-                Management Systems
-            </h3>
-
-            <p>
-                Custom platforms that help
-                businesses manage operations,
-                customers and data.
-            </p>
-
-        </div>
-
-
-        <div class="project-card">
-
-            <span>
-                MOBILE
-            </span>
-
-            <h3>
-                Mobile Applications
-            </h3>
-
-            <p>
-                Mobile experiences that keep
-                your customers connected
-                wherever they are.
-            </p>
-
-        </div>
-
-
-        <div class="project-card">
-
-            <span>
-                AI
-            </span>
-
-            <h3>
-                Intelligent Solutions
-            </h3>
-
-            <p>
-                AI-powered applications,
-                automation and intelligent
-                business tools.
-            </p>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-
-
-<!-- ======================================
-     CTA
-======================================= -->
-
-<section class="cta">
-
-
-    <p class="eyebrow">
-        HAVE AN IDEA?
-    </p>
-
-
-    <h2>
-
-        Let's Turn Your Idea
-
-        <span>
-            Into Software.
-        </span>
-
-    </h2>
-
-
-    <p>
-
-        Tell us what you want to build.
-        We'll help you turn the concept
-        into a digital solution.
-
-    </p>
-
-
-    <a
-        href="#contact"
-        class="primary-btn"
-    >
-
-        Start Your Project
-
-    </a>
-
-</section>
-
-
-
-<!-- ======================================
-     CONTACT
-======================================= -->
-
-<section
-    class="contact"
-    id="contact"
->
-
-
-    <div class="contact-info">
-
-
-        <p class="eyebrow dark">
-            START A PROJECT
-        </p>
-
-
-        <h2>
-
-            Let's Build
-
-            <span>
-                Something Great.
-            </span>
-
-        </h2>
-
 
         <p>
-
-            Have a business idea, software
-            project or digital problem you
-            want to solve?
-
-            Let's talk.
-
+            I'm Kellen Wanjiru, a software developer with a
+            Bachelor of Science in Business Information Technology
+            from Dedan Kimathi University of Technology,
+            graduating with Second Class Honours, Upper Division.
         </p>
 
+        <p>
+            My technical interests and development experience
+            span web applications, Android development,
+            database systems and artificial intelligence.
+            I work with technologies including Python, Java,
+            Flask, Firebase and SQL to develop functional
+            digital applications.
+        </p>
 
-        <div class="contact-item">
+        <p>
+            I approach development with analytical thinking,
+            curiosity and a focus on understanding the problem
+            before building the solution. I value clean,
+            structured code, usability and continuous
+            improvement in everything I create.
+        </p>
 
-            <strong>
-                Phone
-            </strong>
+        <div class="about-highlights">
 
-            <span>
-                0796 456 070
-            </span>
+            <div>
+                <strong>01</strong>
+                <span>Analytical thinking</span>
+            </div>
+
+            <div>
+                <strong>02</strong>
+                <span>Technical problem-solving</span>
+            </div>
+
+            <div>
+                <strong>03</strong>
+                <span>Continuous growth</span>
+            </div>
 
         </div>
 
-
-        <div class="contact-item">
-
-            <strong>
-                Email
-            </strong>
-
-            <span>
-                lenatechsolution@gmail.com
-            </span>
-
-        </div>
-
+        <a href="#contact" class="primary-btn">
+            Let's Connect
+        </a>
 
     </div>
-
-
-
-    <form
-        class="contact-form"
-        action="/contact"
-        method="POST"
-    >
-
-    <input
-    type="hidden"
-    name="csrf_token"
-    value="{{ csrf_token() }}"
-    >
-
-    <div class="honeypot-field" aria-hidden="true">
-        
-        <label for="website">
-            Website
-        </label>
-
-        <input
-            type="text"
-            name="website"
-            id="website"
-            tabindex="-1"
-            autocomplete="off"
-        >
-    </div>
-
-
-        <input
-            type="text"
-            name="name"
-            placeholder="Your Name"
-            required
-        >
-
-
-        <input
-            type="email"
-            name="email"
-            placeholder="Your Email"
-            required
-        >
-
-        <input
-            type="text"
-            name="phone"
-            placeholder="Phone / WhatsApp Number (+country code)"
-        >
-
-        <input
-            type="text"
-            name="company"
-            placeholder="Company / Business"
-        >
-
-
-        <select name="service">
-
-            <option value="">
-                What do you want to build?
-            </option>
-
-            <option value="Custom Software">
-                Custom Software
-            </option>
-
-            <option value="Web Application">
-                Web Application
-            </option>
-
-            <option value="Mobile Application">
-                Mobile Application
-            </option>
-
-            <option value="Website / E-Commerce">
-                Website / E-Commerce
-            </option>
-
-            <option value="AI / Automation">
-                AI / Automation
-            </option>
-
-            <option value="Database / API">
-                Database / API
-            </option>
-
-            <option value="Other">
-                Other
-            </option>
-
-        </select>
-
-
-        <textarea
-            rows="6"
-            placeholder="Tell us about your project..."
-            name="message"
-            required
-        ></textarea>
-
-
-        <button type="submit">
-
-            Send Project Request
-
-        </button>
-
-
-    </form>
 
 </section>
 
 
+<!-- TECHNICAL SKILLS -->
+<section class="portfolio-skills" id="skills">
 
-<!-- ======================================
-     FOOTER
-======================================= -->
+    <div class="portfolio-section-heading">
 
-<footer>
+        <p class="portfolio-eyebrow dark">
+            03 / TECHNICAL EXPERTISE
+        </p>
 
+        <h2>
+            The Skills Behind
+            <span>My Solutions.</span>
+        </h2>
 
-    <div class="footer-logo">
-
-        <span class="logo-box">
-            LT
-        </span>
-
-        LENA TECHS
+        <p>
+            A combination of programming knowledge, development
+            technologies and technical tools I use to build
+            functional digital applications.
+        </p>
 
     </div>
 
 
-    <p>
-        © 2026 Lena Techs. All Rights Reserved.
-    </p>
+    <div class="portfolio-skills-grid">
+
+        <div class="portfolio-skill-card">
+
+            <div class="skill-card-icon">⌘</div>
+
+            <h3>Programming Languages</h3>
+
+            <p>
+                Developing application logic and writing
+                structured, maintainable code.
+            </p>
+
+            <div class="skill-tags">
+                <span>Python</span>
+                <span>Java</span>
+                <span>JavaScript</span>
+            </div>
+
+        </div>
 
 
-    <p>
-        Software Development • Digital Solutions
-    </p>
+        <div class="portfolio-skill-card">
+
+            <div class="skill-card-icon">⌘</div>
+
+            <h3>Web Development</h3>
+
+            <p>
+                Building responsive websites and dynamic
+                web applications with functional backends.
+            </p>
+
+            <div class="skill-tags">
+                <span>Flask</span>
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+
+        </div>
+
+
+        <div class="portfolio-skill-card">
+
+            <div class="skill-card-icon">▣</div>
+
+            <h3>Android Development</h3>
+
+            <p>
+                Creating Android applications and integrating
+                mobile interfaces with backend services.
+            </p>
+
+            <div class="skill-tags">
+                <span>Java</span>
+                <span>Android SDK</span>
+                <span>XML</span>
+                <span>Firebase</span>
+            </div>
+
+        </div>
+
+
+        <div class="portfolio-skill-card">
+
+            <div class="skill-card-icon">◈</div>
+
+            <h3>Database Management</h3>
+
+            <p>
+                Designing data structures and managing
+                application information and persistence.
+            </p>
+
+            <div class="skill-tags">
+                <span>SQLite</span>
+                <span>SQL</span>
+                <span>Firebase Realtime DB</span>
+            </div>
+
+        </div>
+
+
+        <div class="portfolio-skill-card">
+
+            <div class="skill-card-icon">✧</div>
+
+            <h3>AI & Machine Learning</h3>
+
+            <p>
+                Working with machine learning technologies
+                and integrating intelligent capabilities
+                into applications.
+            </p>
+
+            <div class="skill-tags">
+                <span>TensorFlow Lite</span>
+                <span>Machine Learning</span>
+                <span>AI</span>
+            </div>
+
+        </div>
+
+
+        <div class="portfolio-skill-card">
+
+            <div class="skill-card-icon">⚙</div>
+
+            <h3>Development & IT Tools</h3>
+
+            <p>
+                Using development tools, version control
+                and networking knowledge throughout
+                software development.
+            </p>
+
+            <div class="skill-tags">
+                <span>Git</span>
+                <span>GitHub</span>
+                <span>Linux</span>
+                <span>CCNA</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+<section class="portfolio-projects" id="projects">
+
+    <div class="portfolio-section-heading">
+
+        <p class="portfolio-eyebrow dark">
+            04 / SELECTED WORK
+        </p>
+
+        <h2>
+            From Concepts to
+            <span>Practical Solutions.</span>
+        </h2>
+
+        <p>
+            A collection of software development projects
+            demonstrating my technical capabilities,
+            problem-solving approach and interest in
+            building useful digital solutions.
+        </p>
+
+    </div>
+
+
+    <div class="portfolio-project-grid">
+
+        <!-- PROJECT 1 -->
+        <article class="portfolio-project-card">
+
+            <div class="project-visual project-visual-inventory">
+
+                <div class="project-window">
+
+                    <div class="project-window-header">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <small>LENAMINIMART</small>
+                    </div>
+
+                    <div class="project-window-body">
+
+                        <div class="project-mock-sidebar">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="project-mock-content">
+
+                            <strong>Inventory Dashboard</strong>
+
+                            <div class="mock-stat-row">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <div class="mock-chart">
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="portfolio-project-info">
+
+                <div class="project-topline">
+                    <span>WEB APPLICATION</span>
+
+                    <span class="project-status status-progress">
+                        IN PROGRESS
+                    </span>
+                </div>
+
+                <h3>Lena MiniMart</h3>
+
+                <p>
+                    A multi-shop inventory and sales management
+                    application designed to streamline retail
+                    operations. It supports product management,
+                    stock tracking, supplier records, purchases
+                    and daily sales monitoring.
+                </p>
+
+                <div class="project-technologies">
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>SQLite</span>
+                    <span>SQLAlchemy</span>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- PROJECT 2 -->
+        <article class="portfolio-project-card">
+
+            <div class="project-visual project-visual-memory">
+
+                <div class="memory-visual-card">
+
+                    <div class="memory-visual-symbol">M</div>
+
+                    <strong>MEMORY CARE</strong>
+
+                    <span>Learning • Understanding • Care</span>
+
+                    <div class="memory-visual-lines">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="portfolio-project-info">
+
+                <div class="project-topline">
+                    <span>E-LEARNING PLATFORM</span>
+
+                    <span class="project-status status-developed">
+                        DEVELOPED
+                    </span>
+                </div>
+
+                <h3>Memory Care</h3>
+
+                <p>
+                    An e-learning platform focused on cognitive
+                    impairment education. The system provides
+                    structured learning modules, study materials,
+                    assessments and learner progress tracking.
+                </p>
+
+                <div class="project-technologies">
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>SQLite</span>
+                    <span>JavaScript</span>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- PROJECT 3 -->
+        <article class="portfolio-project-card">
+
+            <div class="project-visual project-visual-bmi">
+
+                <div class="bmi-phone">
+
+                    <div class="bmi-phone-notch"></div>
+
+                    <span class="bmi-phone-label">
+                        BMI FOOD
+                    </span>
+
+                    <strong>Healthy Living</strong>
+
+                    <div class="bmi-circle">
+                        <span>BMI</span>
+                        <strong>24.5</strong>
+                    </div>
+
+                    <div class="bmi-phone-lines">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="portfolio-project-info">
+
+                <div class="project-topline">
+                    <span>ANDROID / MACHINE LEARNING</span>
+
+                    <span class="project-status status-developed">
+                        DEVELOPED
+                    </span>
+                </div>
+
+                <h3>BMI Food ML</h3>
+
+                <p>
+                    An Android application integrating user
+                    profile information, Firebase services
+                    and a TensorFlow Lite machine learning
+                    model to support personalised food-related
+                    recommendations.
+                </p>
+
+                <div class="project-technologies">
+                    <span>Java</span>
+                    <span>Android</span>
+                    <span>Firebase</span>
+                    <span>TensorFlow Lite</span>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- PROJECT 4 -->
+        <article class="portfolio-project-card">
+
+            <div class="project-visual project-visual-goat">
+
+                <div class="goat-visual-card">
+
+                    <div class="goat-visual-icon">♙</div>
+
+                    <strong>SMART GOAT FARM</strong>
+
+                    <span>Livestock Monitoring Concept</span>
+
+                    <div class="goat-location-indicator">
+                        <span></span>
+                        LOCATION MONITORING
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="portfolio-project-info">
+
+                <div class="project-topline">
+                    <span>ANDROID / IOT CONCEPT</span>
+
+                    <span class="project-status status-planned">
+                        IN PROGRESS
+                    </span>
+                </div>
+
+                <h3>Smart Goat Farm</h3>
+
+                <p>
+                  An Android-based livestock monitoring application
+                  currently in development. The project focuses on
+                  livestock location monitoring, health-related notifications
+                  and integration with IoT sensors using LoRa communication Technology.
+                </p>
+
+                <div class="project-technologies">
+                    <span>Java</span>
+                    <span>Android</span>
+                    <span>IoT</span>
+                    <span>LoRa</span>
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION AND TRAINING -->
+<section class="portfolio-education" id="education">
+
+    <div class="portfolio-section-heading">
+
+        <p class="portfolio-eyebrow dark">
+            05 / EDUCATION & DEVELOPMENT
+        </p>
+
+        <h2>
+            Knowledge That
+            <span>Drives Growth.</span>
+        </h2>
+
+        <p>
+            My academic foundation and professional training
+            continue to shape my technical journey.
+        </p>
+
+    </div>
+
+
+    <div class="portfolio-education-grid">
+
+        <div class="education-card">
+
+            <span class="education-number">01</span>
+
+            <div class="education-icon">✦</div>
+
+            <p class="education-category">
+                UNIVERSITY EDUCATION
+            </p>
+
+            <h3>
+                Bachelor of Science in
+                Business Information Technology
+            </h3>
+
+            <p>
+                Dedan Kimathi University of Technology
+            </p>
+
+            <div class="education-detail">
+                Second Class Honours, Upper Division
+            </div>
+
+            <span class="education-date">
+                Graduated May 2025
+            </span>
+
+        </div>
+
+
+        <div class="education-card">
+
+            <span class="education-number">02</span>
+
+            <div class="education-icon">⌘</div>
+
+            <p class="education-category">
+                TECHNICAL TRAINING
+            </p>
+
+            <h3>
+                CCNA Training
+            </h3>
+
+            <p>
+                Cisco Networking
+            </p>
+
+            <div class="education-detail">
+                Networking and IT infrastructure
+            </div>
+
+        </div>
+
+
+        <div class="education-card">
+
+            <span class="education-number">03</span>
+
+            <div class="education-icon">✧</div>
+
+            <p class="education-category">
+                PROFESSIONAL DEVELOPMENT
+            </p>
+
+            <h3>
+                PLP AI Software Engineering
+            </h3>
+
+            <p>
+                Power Learn Project
+            </p>
+
+            <div class="education-detail">
+                AI software engineering and Linux training
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+   
+<!-- PROFESSIONAL APPROACH -->
+<section class="portfolio-approach" id="approach">
+
+    <div class="approach-inner">
+
+        <div class="approach-heading">
+
+            <p class="portfolio-eyebrow">
+                06 / MY APPROACH
+            </p>
+
+            <h2>
+                Turning complex challenges into
+                <span>meaningful digital solutions.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="approach-grid">
+
+            <div>
+                <strong>01</strong>
+                <h3>Understand</h3>
+                <p>
+                    Analyse the problem, understand user needs
+                    and establish clear project objectives.
+                </p>
+            </div>
+
+            <div>
+                <strong>02</strong>
+                <h3>Strategise</h3>
+                <p>
+                    Develop a practical solution through
+                    thoughtful planning, system design
+                    and technology selection.
+                </p>
+            </div>
+
+            <div>
+                <strong>03</strong>
+                <h3>Build</h3>
+                <p>
+                    Transform ideas into functional applications
+                    through structured development, testing
+                    and problem-solving.
+                </p>
+            </div>
+
+            <div>
+                <strong>04</strong>
+                <h3>Refine</h3>
+                <p>
+                    Evaluate performance, embrace feedback
+                    and continuously improve quality,
+                    usability and reliability.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="portfolio-contact" id="contact">
+
+    <div class="portfolio-contact-inner">
+
+        <div class="portfolio-contact-info">
+
+            <p class="portfolio-eyebrow dark">
+                07 / LET'S CONNECT
+            </p>
+
+            <h2>
+                Let's Start
+                <span>A Conversation.</span>
+            </h2>
+
+            <p>
+                Have a project in mind, an employment opportunity
+                or an idea worth exploring?
+
+                I'm always open to meaningful conversations,
+                professional connections and opportunities
+                to create impactful technology solutions.
+            </p>
+
+
+            <div class="portfolio-contact-detail">
+
+                <span class="contact-detail-icon">✉</span>
+
+                <div>
+                    <small>EMAIL</small>
+                    <a href="mailto:lenatechsolution@gmail.com">
+                        lenatechsolution@gmail.com
+                    </a>
+                </div>
+
+            </div>
+
+
+            <div class="portfolio-contact-detail">
+
+                <span class="contact-detail-icon">☎</span>
+
+                <div>
+                    <small>PHONE / WHATSAPP</small>
+                    <a href="tel:+254796456070">
+                        +254 796 456 070
+                    </a>
+                </div>
+
+            </div>
+
+
+            <div class="portfolio-contact-detail">
+
+                <span class="contact-detail-icon">⌘</span>
+
+                <div>
+                    <small>GITHUB</small>
+                    <a href="https://github.com/Kel-254"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        github.com/Kel-254
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- EXISTING FLASK CONTACT FORM -->
+        <form class="contact-form portfolio-contact-form"
+              action="{{ url_for('contact') }}"
+              method="POST">
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <!-- HONEYPOT -->
+            <div class="honeypot-field" aria-hidden="true">
+
+                <label for="website">
+                    Website
+                </label>
+
+                <input
+                    type="text"
+                    name="website"
+                    id="website"
+                    tabindex="-1"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <div class="form-heading">
+                <h3>Let's Talk About Your Idea</h3>
+                <p>Send a message and let's explore the possibilities.</p>
+            </div>
+
+
+            <label for="name">Your Name</label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
+
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+
+            <label for="phone">Phone Number</label>
+
+            <input
+                type="text"
+                id="phone"
+                name="phone"
+                placeholder="Phone / WhatsApp number"
+            >
+
+
+            <label for="company">Organisation</label>
+
+            <input
+                type="text"
+                id="company"
+                name="company"
+                placeholder="Company or organisation (optional)"
+            >
+
+
+            <label for="service">Reason for Contact</label>
+
+            <select id="service" name="service">
+
+                <option value="">
+                    Select an option
+                </option>
+
+                <option value="Software Development">
+                    Software Development
+                </option>
+
+                <option value="Web Application">
+                    Web Application
+                </option>
+
+                <option value="Android Application">
+                    Android Application
+                </option>
+
+                <option value="AI / Machine Learning">
+                    AI / Machine Learning
+                </option>
+
+                <option value="IT Consultancy">
+                    IT Consultancy
+                </option>
+
+                <option value="Employment Opportunity">
+                    Employment Opportunity
+                </option>
+
+                <option value="Collaboration">
+                    Collaboration
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+
+            <label for="message">Your Message</label>
+
+            <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Tell me about your project, opportunity or enquiry..."
+                required
+            ></textarea>
+
+
+            <button type="submit">
+                Send Message
+                <span>→</span>
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="portfolio-footer">
+
+    <div class="footer-main">
+
+        <a href="#home" class="logo footer-logo">
+            <span class="logo-box">LT</span>
+            <span>LENA TECHS</span>
+        </a>
+
+        <p class="footer-description">
+            Building ideas into meaningful digital solutions.
+        </p>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+            <a href="https://github.com/Kel-254"
+               target="_blank"
+               rel="noopener noreferrer">GitHub</a>
+        </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Lena Techs. All rights reserved.</p>
+    </div>
 
 </footer>
 
-<a
-    href="https://wa.me/254796456070?text=Hello%20Lena%20Techs,%20I%20would%20like%20to%20discuss%20a%20project."
-    class="whatsapp-button"
-    target="_blank"
-    rel="noopener"
->
-    <span>☏</span>
-    WhatsApp Us
-</a>
 
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/254796456070"
+       class="whatsapp-button"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        <span>☏</span>
+        Let's Talk
+
+    </a>
+
+
+<!-- JAVASCRIPT -->
 <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const portfolioNav = document.getElementById("portfolioNav");
+
+    if (menuToggle && portfolioNav) {
+
+        // Function to close the mobile menu
+        function closeMobileMenu() {
+            portfolioNav.classList.remove("active");
+            menuToggle.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
+        }
+
+        // Function to open or close the mobile menu
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = portfolioNav.classList.toggle("active");
+
+            menuToggle.classList.toggle("active", isOpen);
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                isOpen ? "true" : "false"
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+        });
+
+        // Close menu after selecting a navigation link
+        portfolioNav.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+                closeMobileMenu();
+            });
+
+        });
+
+        // Close menu when clicking outside navigation
+        document.addEventListener("click", function (event) {
+
+            const clickedInsideMenu =
+                portfolioNav.contains(event.target);
+
+            const clickedToggle =
+                menuToggle.contains(event.target);
+
+            if (!clickedInsideMenu && !clickedToggle) {
+                closeMobileMenu();
+            }
+
+        });
+
+        // Close menu when pressing Escape
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closeMobileMenu();
+                menuToggle.focus();
+            }
+
+        });
+
+        // Close menu when switching to desktop width
+        window.addEventListener("resize", function () {
+
+            if (window.innerWidth > 768) {
+                closeMobileMenu();
+            }
+
+        });
+
+    }
+
+
+    // Automatically dismiss flash messages
     setTimeout(function () {
-        const alerts = document.querySelectorAll(".flash-message");
+
+        const alerts =
+            document.querySelectorAll(".flash-message");
 
         alerts.forEach(function (alert) {
-            alert.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+
+            alert.style.transition =
+                "opacity 0.5s ease, transform 0.5s ease";
+
             alert.style.opacity = "0";
-            alert.style.transform = "translateX(30px)";
+            alert.style.transform = "translateY(-10px)";
 
             setTimeout(function () {
                 alert.remove();
             }, 500);
+
         });
+
     }, 4000);
+
 </script>
-
 </body>
-
 </html>

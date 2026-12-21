@@ -93,7 +93,12 @@ print("MAIL_PASSWORD loaded:", bool(MAIL_PASSWORD))
 # DATABASE
 # ==========================================
 
-DATABASE = "lena_techs.db"
+DATABASE = os.getenv("DATABASE_PATH", "lena_techs.db")
+
+database_directory = os.path.dirname(DATABASE)
+
+if database_directory:
+    os.makedirs(database_directory, exist_ok=True)
 
 def whatsapp_number(phone):
 
@@ -249,6 +254,9 @@ def create_database():
 
     connection.close()
 
+# Initialize database when the application starts,
+# including when running through Gunicorn on Render.
+create_database()
 
 # ==========================================
 # SEND EMAIL
@@ -1339,10 +1347,7 @@ def internal_server_error(error):
 # ==========================================
 # RUN APPLICATION
 # ==========================================
-
 if __name__ == "__main__":
-
-    create_database()
 
     debug_mode = os.getenv("FLASK_DEBUG", "False").lower() == "true"
 
